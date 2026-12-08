@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}All pages · Nearshore Studio prototype{% endblock %}
+{% block content %}
+<section class="directory-head"><span class="eyebrow">THE WHOLE PICTURE</span><h1>Explore every <em>page.</em></h1><p>{{ page_count }} temporary pages. Search by title or path.</p><label class="directory-search"> <span class="visually-hidden">Filter pages</span><input id="page-search" type="search" placeholder="Search by page name or path…" autocomplete="off"><span aria-hidden="true">⌕</span></label></section>
+<section class="section directory-list"><p class="directory-count" aria-live="polite">{{ page_count }} pages</p><div id="directory-items">{% for page in pages %}<a class="directory-item" href="{{ page.path }}" data-search="{{ (page.title ~ ' ' ~ page.path)|lower }}"><span><strong>{{ page.title }}</strong><small>{{ page.path }}</small></span><span aria-hidden="true">↗</span></a>{% endfor %}</div><p class="directory-empty" hidden>No pages match your search.</p></section>
+<script src="/prototype-static/directory.js" defer></script>
+{% endblock %}

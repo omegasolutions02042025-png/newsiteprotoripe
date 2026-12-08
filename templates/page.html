@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · Nearshore Studio prototype{% endblock %}
+{% block content %}
+{% if is_home %}
+<section class="hero">
+ <div class="hero-top"><span class="eyebrow">TALENT & TECHNOLOGY, IN SYNC</span><span class="hero-number">01 / 03</span></div>
+ <div class="hero-body"><h1>Build the team.<br><em>Move</em> the idea<span class="lime">.</span></h1><p>Great software starts with the right people. Find the expertise to build what’s next, together.</p><div class="actions"><a class="button button-lime" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/success-stories">Explore our work <span aria-hidden="true">↗</span></a></div></div>
+ <div class="hero-bottom"><span>YOUR NEXT CHAPTER STARTS HERE</span><span class="hero-arrow" aria-hidden="true">↘</span></div>
+</section>
+<div class="ticker"><span>THOUGHTFUL TEAMS</span><b>✳</b><span>SHARED AMBITION</span><b>✳</b><span>REAL MOMENTUM</span><b>✳</b><span>THOUGHTFUL TEAMS</span></div>
+<section class="section intro-section"><div class="section-heading"><div><span class="eyebrow dark">THE WAY FORWARD</span><h2>Expertise for<br><em>every ambition.</em></h2></div><p>Flexible ways to bring the right people and the right thinking to your next challenge.</p></div><div class="feature-grid">{% for number, heading, description, href, label in features %}<a class="feature-card" href="{{ href }}"><span class="feature-number">{{ number }} /</span><span class="feature-arrow">↗</span><div><h3>{{ heading }}</h3><p>{{ description }}</p><span class="feature-link">{{ label }} ↗</span></div></a>{% endfor %}</div></section>
+<section class="banner"><span class="eyebrow">THE HUMAN SIDE OF TECH</span><h2>Better work happens<br>when we work <em>together.</em></h2><p>Explore the pages, services and stories in this working navigation prototype.</p><a class="button button-lime" href="/__pages">Browse all {{ page_count }} pages ↗</a><span class="banner-orbit" aria-hidden="true">✳</span></section>
+{% else %}
+<section class="page-hero"><div class="page-hero-meta"><a href="/">HOME</a><span>/</span><span>{{ page.path.strip('/').split('/')[0] | upper }}</span></div><div class="page-hero-grid"><div><span class="eyebrow">EXPLORE OUR WORLD</span><h1>{{ page.title }}</h1><p>Every good idea deserves the right team. Explore the next step for your business.</p><div class="actions"><a class="button button-lime" href="/contact-us">Let’s talk <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/success-stories">See our work <span aria-hidden="true">↗</span></a></div></div><div class="page-glyph" aria-hidden="true">✳</div></div><div class="page-route">{{ page.path }} <span>TEMPORARY PAGE / {{ page_count }} ROUTES</span></div></section>
+<section class="section placeholder"><span class="eyebrow dark">PAGE IN PROGRESS</span><div><h2>A place for what<br><em>comes next.</em></h2><p>This page is a temporary placeholder. Use the navigation above or the links below to explore the site structure.</p><a class="text-link" href="/__pages">Browse every page ↗</a></div></section>
+{% endif %}
+<section class="section paths-section"><div class="section-heading"><div><span class="eyebrow dark">KEEP EXPLORING</span><h2>More ways <em>forward.</em></h2></div><p>Page links collected from the original navigation, available as local prototype pages where possible.</p></div>
+<details class="all-links"><summary>Links found on this page <span>{{ page.links|length }} links &nbsp; +</span></summary><div class="link-grid">{% for link in page.links %}<a href="{{ link.href }}"{% if link.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}</div></details></section>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Nearshore Studio{% endblock %}</title>
+  <link rel="stylesheet" href="/prototype-static/site.css">
+  <script src="/prototype-static/chat.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="prototype-bar">NAVIGATION PROTOTYPE <span>·</span> Temporary pages, real routes</div>
+<header class="header">
+  <a class="brand" href="/" aria-label="Nearshore Studio home"><span class="brand-mark" aria-hidden="true">↗</span><span>nearshore<span class="brand-dot">.</span><small>STUDIO</small></span></a>
+  <nav class="navigation" aria-label="Main navigation">
+    {% for name, links in menu.items() %}
+    <details class="nav-menu"><summary>{{ name }}</summary><div class="nav-popover">
+      {% for label, href in links %}<a href="{{ href }}">{{ label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+    </div></details>
+    {% endfor %}
+  </nav>
+  <a href="/contact-us" class="header-contact">Contact us <span aria-hidden="true">↗</span></a>
+  <a href="/book-a-call" class="header-contact header-booking">Book a call <span aria-hidden="true">↗</span></a>
+</header>
+<main id="content">{% block content %}{% endblock %}</main>
+<footer class="footer">
+ <div class="footer-top"><div><span class="eyebrow">LET’S WORK TOGETHER</span><h2>Good things start<br>with a conversation<span class="lime">.</span></h2></div><a class="button button-lime" href="/contact-us">Contact us <span aria-hidden="true">↗</span></a></div>
+ <div class="footer-grid">{% for name, links in menu.items() %}<div><h3>{{ name }}</h3>{% for label, href in links %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</div>{% endfor %}</div>
+ <div class="footer-bottom"><span>Nearshore Studio / prototype</span><a href="/__pages">All {{ page_count }} prototype pages ↗</a></div>
+</footer>
+<section class="chat" aria-label="Website assistant">
+ <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel"><span aria-hidden="true">✳</span><span class="toggle-label">Ask us</span></button>
+ <div id="chat-panel" class="chat-panel" hidden>
+  <div class="chat-header"><div><span class="chat-logo">✳</span><div><strong>Nearshore assistant</strong><small>Here to help you explore</small></div></div><button class="chat-close" type="button" aria-label="Close assistant">×</button></div>
+  <div class="chat-messages" aria-live="polite" aria-relevant="additions"></div>
+  <div class="chat-options" aria-label="Suggested replies"></div>
+  <form class="chat-form" hidden><label class="visually-hidden" for="chat-input">Tell us what you need</label><input id="chat-input" maxlength="400" placeholder="Type your answer…" autocomplete="off"><button type="submit" aria-label="Send message">↗</button></form>
+  <div class="chat-note">Prototype · no messages are sent</div>
+ </div>
+</section>
+</body></html>
